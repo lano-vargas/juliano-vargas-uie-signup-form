@@ -1,3 +1,6 @@
+import { vi } from 'vitest';
+import { of, throwError } from 'rxjs';
+import { SignupApi } from '../service/signup-api';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { Signup } from './signup';
 
@@ -5,6 +8,9 @@ describe('Signup', () => {
   let fixture: ComponentFixture<Signup>;
 
   beforeEach(async () => {
+    TestBed.configureTestingModule({
+      providers: [{ provide: SignupApi, useValue: { signup: vi.fn() } }],
+    });
     fixture = TestBed.createComponent(Signup);
     await fixture.whenStable();
   });
@@ -16,7 +22,7 @@ describe('Signup', () => {
     await fixture.whenStable();
 
     expect(form.querySelectorAll('.error-message')).toHaveLength(3);
-    expect(form.querySelector('[role="status"]')?.textContent?.trim()).toBe('');
+    expect(TestBed.inject(SignupApi).signup).not.toHaveBeenCalled();
   });
 
   it('should display a validation error for an invalid email', async () => {
@@ -34,9 +40,12 @@ describe('Signup', () => {
     expect(emailInput.getAttribute('aria-invalid')).toBe('true');
   });
 
-  it('validates all three fields and clears the status when a value changes', async () => {
+  it('keeps details after an error and confirms a successful retry', async () => {
     const form: HTMLFormElement = fixture.nativeElement.querySelector('form');
-    const status = form.querySelector('[role="status"]')!;
+    const signup = vi.mocked(TestBed.inject(SignupApi).signup);
+    signup
+      .mockReturnValueOnce(throwError(() => new Error('Offline')))
+      .mockReturnValueOnce(of({ message: 'Thank you for subscribing.' }));
     const fill = (id: string, value: string) => {
       const input = form.querySelector<HTMLInputElement>('#' + id)!;
       expect(input.labels?.length).toBe(1);
@@ -50,10 +59,18 @@ describe('Signup', () => {
     fill('email', 'ana@example.com');
     form.requestSubmit();
     await fixture.whenStable();
-    expect(status.textContent).toContain('Details validated');
-
-    fill('email', '');
+    expect(form.querySelector('[role="alert"]')?.textContent).toContain('Please try again');
+    form.requestSubmit();
     await fixture.whenStable();
-    expect(status.textContent.trim()).toBe('');
+    expect(signup).toHaveBeenCalledTimes(2);
+    expect(signup).toHaveBeenLastCalledWith({
+      firstName: 'Ana Maria',
+      lastName: 'Vargas',
+      email: 'ana@example.com',
+    });
+    expect(fixture.nativeElement.querySelector('[role="status"]').textContent).toContain(
+      'Thank you for subscribing.',
+    );
+    expect(fixture.nativeElement.querySelector('form')).toBeNull();
   });
 });

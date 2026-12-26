@@ -4,6 +4,10 @@ export interface SignupRequest {
   email: string;
 }
 
+export interface SignupResponse {
+  message: string;
+}
+
 export interface SignupField {
   key: keyof SignupRequest;
   label: string;

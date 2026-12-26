@@ -64,7 +64,32 @@ fieldset {
   }
 }
 
-[role='status']:not(:empty) {
-  margin-top: var(--space-md);
+.signup-success {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-sm);
   text-align: center;
+
+  svg {
+    color: var(--color-success);
+  }
+}
+
+.submission-error {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm);
+  border-radius: var(--radius-md);
+  color: var(--color-error);
+  background: var(--color-error-surface);
+
+  &:empty {
+    position: absolute;
+    padding: 0;
+  }
+  svg {
+    flex-shrink: 0;
+  }
 }

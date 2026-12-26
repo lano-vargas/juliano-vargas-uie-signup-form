@@ -1,21 +1,65 @@
-<p class="required-note"><span aria-hidden="true">*</span> Mandatory fields</p>
-<form [formRoot]="signupForm" (input)="validated.set(false)">
-  <fieldset>
-    @for (field of fields; track field.key) {
-      <app-input
-        [fieldId]="field.key"
-        [label]="field.label"
-        [type]="field.type"
-        [autocomplete]="field.autocomplete"
-        [field]="signupForm[field.key]"
-        [class.full-width]="field.fullWidth"
-      />
-    }
-    <button class="subscribe-btn" type="submit">Subscribe <span aria-hidden="true">→</span></button>
-  </fieldset>
-  <p role="status">
-    @if (validated()) {
-      Details validated. No data has been sent.
-    }
-  </p>
-</form>
+@if (isSuccess()) {
+  <div class="signup-success" role="status">
+    <svg
+      width="64"
+      height="64"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="1.5"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="12" r="10" />
+      <path d="M7 12l3 3 7-7" />
+    </svg>
+    <h2>You're subscribed!</h2>
+    <p>{{ successMessage() }}</p>
+  </div>
+} @else {
+  <div id="form-wrapper">
+    <p class="required-note"><span aria-hidden="true">*</span> Mandatory fields</p>
+    @let submitting = signupForm().submitting();
+    <form id="signup-form" [formRoot]="signupForm" [attr.aria-busy]="submitting">
+      <fieldset [disabled]="submitting">
+        @for (field of fields; track field.key) {
+          <app-input
+            [fieldId]="field.key"
+            [label]="field.label"
+            [type]="field.type"
+            [autocomplete]="field.autocomplete"
+            [field]="signupForm[field.key]"
+            [class.full-width]="field.fullWidth"
+          />
+        }
+        <div class="submission-error" role="alert">
+          @if (errorMessage(); as message) {
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 8v4M12 16h.01" />
+            </svg>
+            <p>{{ message }}</p>
+          }
+        </div>
+        <button id="subscribe-btn" class="subscribe-btn" type="submit">
+          @if (submitting) {
+            Subscribing...
+          } @else {
+            Subscribe
+            <span aria-hidden="true">→</span>
+          }
+        </button>
+      </fieldset>
+    </form>
+  </div>
+}
