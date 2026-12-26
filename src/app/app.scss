@@ -1,0 +1,68 @@
+.signup-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: 100dvh;
+  align-content: start;
+}
+
+.brand-panel {
+  position: relative;
+  background: var(--gradient-brand);
+  overflow: hidden;
+}
+
+.brand-logo {
+  position: absolute;
+  top: var(--space-lg);
+  left: var(--space-lg);
+  width: 8rem;
+  z-index: 1;
+}
+
+.signup-panel {
+  padding: var(--space-xl) var(--space-lg);
+  h1,
+  .signup-description,
+  .signup-disclaimer {
+    text-align: center;
+  }
+}
+
+h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.signup-description {
+  margin-top: var(--space-sm);
+  margin-bottom: var(--space-lg);
+  color: var(--color-text-muted);
+  font-size: 1rem;
+}
+
+.signup-disclaimer {
+  margin-top: var(--space-md);
+  color: var(--color-text-muted);
+  font-size: 0.875rem;
+}
+// Desktop
+@media (min-width: 53.75rem) {
+  .signup-layout {
+    grid-template-columns: minmax(0, 43fr) minmax(0, 57fr);
+    align-content: stretch;
+  }
+
+  .brand-illustration {
+    position: absolute;
+    inset: 0;
+  }
+
+  .signup-panel {
+    align-self: center;
+    justify-self: center;
+    width: 100%;
+    max-width: 36rem;
+    padding: var(--space-3xl) var(--space-2xl);
+  }
+}

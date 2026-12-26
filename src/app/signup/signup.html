@@ -1,0 +1,21 @@
+<p class="required-note"><span aria-hidden="true">*</span> Mandatory fields</p>
+<form [formRoot]="signupForm" (input)="validated.set(false)">
+  <fieldset>
+    @for (field of fields; track field.key) {
+      <app-input
+        [fieldId]="field.key"
+        [label]="field.label"
+        [type]="field.type"
+        [autocomplete]="field.autocomplete"
+        [field]="signupForm[field.key]"
+        [class.full-width]="field.fullWidth"
+      />
+    }
+    <button class="subscribe-btn" type="submit">Subscribe <span aria-hidden="true">→</span></button>
+  </fieldset>
+  <p role="status">
+    @if (validated()) {
+      Details validated. No data has been sent.
+    }
+  </p>
+</form>

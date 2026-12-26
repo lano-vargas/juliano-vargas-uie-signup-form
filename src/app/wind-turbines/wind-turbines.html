@@ -1,0 +1,80 @@
+<!-- Mobile illustration -->
+<svg class="turbines-mobile"
+     xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 390 146"
+     aria-hidden="true">
+  <circle cx="305" cy="85" r="56" fill="#50def5" opacity=".23"/>
+  <path fill="#29bada" d="M0 97Q84 121 188 100T390 105V146H0Z"/>
+  <path fill="#0974af" d="M0 105Q98 75 206 108T390 98V146H0Z"/>
+  <g fill="#f2ffff" transform="translate(252 54) scale(.41)">
+    <path d="M-2 0L-5 166H5L2 0Z"/>
+    <g class="blades">
+      <path transform="rotate(0)" d="M0 0L-6 -25Q-5 -58 0 -104L3 -27Z"/>
+      <path transform="rotate(120)" d="M0 0L-6 -25Q-5 -58 0 -104L3 -27Z"/>
+      <path transform="rotate(240)" d="M0 0L-6 -25Q-5 -58 0 -104L3 -27Z"/>
+    </g>
+    <circle r="6"/>
+  </g>
+  <g fill="#f2ffff" transform="translate(332 81) scale(.235)">
+    <path d="M-2 0L-5 166H5L2 0Z"/>
+    <g class="blades far">
+      <path transform="rotate(0)" d="M0 0L-6 -25Q-5 -58 0 -104L3 -27Z"/>
+      <path transform="rotate(120)" d="M0 0L-6 -25Q-5 -58 0 -104L3 -27Z"/>
+      <path transform="rotate(240)" d="M0 0L-6 -25Q-5 -58 0 -104L3 -27Z"/>
+    </g>
+    <circle r="6"/>
+  </g>
+
+  <path fill="#062e73" d="M0 112Q100 91 216 116T390 114V146H0Z"/>
+  <path d="M-5 128Q98 98 205 125T400 119M-5 134Q98 104 205 131T400 125M-5 140Q98 110 205 137T400 131" stroke="#59ede0" stroke-width="1.4" fill="none"/></svg>
+
+<!-- Desktop illustration -->
+<svg class="turbines-desktop"
+     xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 460 650"
+     aria-hidden="true"
+     preserveAspectRatio="xMidYMax slice">
+  <circle cx="310" cy="350" r="124" fill="#59dfef" opacity=".22"/>
+  <path fill="#35bed4" d="M0 485Q160 410 288 453T460 423V650H0Z"/>
+  <path fill="#0770ab" d="M0 471Q190 547 460 448V650H0Z"/>
+  <g fill="#f2ffff" transform="translate(151 261) scale(1.42)">
+    <path d="M-2 0L-5 166H5L2 0Z"/>
+    <g class="blades">
+      <path transform="rotate(0)" d="M0 0L-6 -25Q-5 -58 0 -104L3 -27Z"/>
+      <path transform="rotate(120)" d="M0 0L-6 -25Q-5 -58 0 -104L3 -27Z"/>
+      <path transform="rotate(240)" d="M0 0L-6 -25Q-5 -58 0 -104L3 -27Z"/>
+    </g>
+    <circle r="6"/>
+  </g>
+  <g fill="#f2ffff" transform="translate(348 345) scale(.78)">
+    <path d="M-2 0L-5 166H5L2 0Z"/>
+    <g class="blades far">
+      <path transform="rotate(0)" d="M0 0L-6 -25Q-5 -58 0 -104L3 -27Z"/>
+      <path transform="rotate(120)" d="M0 0L-6 -25Q-5 -58 0 -104L3 -27Z"/>
+      <path transform="rotate(240)" d="M0 0L-6 -25Q-5 -58 0 -104L3 -27Z"/>
+    </g>
+    <circle r="6"/>
+  </g>
+
+  <path fill="#072f74" d="M0 446Q175 512 460 544V650H0Z"/>
+  <path stroke="#58f2d6" fill="none" stroke-width="3" d="M-20 594C130 438 324 687 480 469M-20 610C130 454 324 703 480 485M-20 626C130 470 324 719 480 501"/></svg>
+<button
+  type="button"
+  class="animation-toggle"
+  (click)="toggleAnimation()"
+  [attr.aria-label]="isPaused() ? 'Play animation' : 'Pause animation'"
+>
+  <svg
+    width="20"
+    height="20"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+  >
+    @if (isPaused()) {
+      <path d="M8 5v14l11-7z" />
+    } @else {
+      <path d="M6 5h4v14H6zM14 5h4v14h-4z" />
+    }
+  </svg>
+</button>

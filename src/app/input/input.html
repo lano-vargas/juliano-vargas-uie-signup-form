@@ -1,0 +1,28 @@
+@let state = field()();
+@let showError = state.invalid() && state.touched();
+<label [for]="fieldId()">
+  {{ label() }}
+  @if (state.required()) {
+    <span
+      aria-hidden="true"
+      class="required-indicator"
+      [class.valid]="state.valid()"
+      [class.invalid]="showError"
+      >*</span
+    >
+  }
+</label>
+<input
+  class="input-field"
+  [id]="fieldId()"
+  [type]="type()"
+  [autocomplete]="autocomplete()"
+  [formField]="field()"
+  [attr.aria-invalid]="showError"
+  [attr.aria-describedby]="fieldId() + '-error'"
+/>
+<div [id]="fieldId() + '-error'" aria-live="polite">
+  @if (showError) {
+    <small class="error-message">{{ state.errors()[0]?.message }}</small>
+  }
+</div>

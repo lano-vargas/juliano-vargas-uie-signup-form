@@ -1,1 +1,68 @@
-/* You can add global styles to this file, and also import other style files */
+/* Design tokens */
+:root {
+  // Brand colours
+  --color-primary: #064bb5;
+  --color-primary-hover: #003d96;
+  --color-secondary: #48e8da;
+  --color-text: #072856;
+  --color-text-muted: #415774;
+  --color-surface: #ffffff;
+  --color-border: #7c91ad;
+  --color-error: #b42318;
+  --color-success: #15803d;
+  --color-focus: #006e91;
+  --color-disabled: #f1f5f9;
+  --color-error-surface: #fef3f2;
+  // Spacing
+  --space-xs: 0.25rem;
+  --space-sm: 0.5rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  --space-3xl: 4rem;
+  // Border radius
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 0.75rem;
+
+  --gradient-brand: linear-gradient(135deg, #061c51, #004cae 75%, #007fa6);
+
+  --font-family: 'Arial', 'Helvetica Neue', sans-serif;
+}
+// Global reset
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-family), serif;
+  color: var(--color-text);
+  background-color: var(--color-surface);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+button,
+input {
+  font: inherit;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}

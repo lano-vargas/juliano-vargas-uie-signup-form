@@ -1,3 +1,21 @@
-<main>
-  <h1>Gridline</h1>
+<main class="signup-layout">
+  <header class="brand-panel">
+    <img
+      class="brand-logo"
+      ngSrc="/images/gridline-logo.svg"
+      alt="Gridline"
+      height="38"
+      width="162"
+      loading="eager"
+    />
+    <app-wind-turbines class="brand-illustration" />
+  </header>
+  <section class="signup-panel" aria-labelledby="signup-title">
+    <h1 id="signup-title">{{ title() }}</h1>
+    <p class="signup-description">
+      Get the latest energy news, product updates and offers by email.
+    </p>
+    <app-signup />
+    <p class="signup-disclaimer">You can unsubscribe at any time.</p>
+  </section>
 </main>
