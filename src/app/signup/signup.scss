@@ -1,13 +1,15 @@
+@use '../../styles/breakpoints';
+
 // Mobile — default
 .required-note {
   margin-bottom: var(--space-md);
-  font-size: 0.875rem;
+  font-size: var(--font-size-sm);
   color: var(--color-text-muted);
 }
 
 .required-note span {
-  font-size: 0.9375rem;
-  font-weight: 600;
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-semibold);
   color: var(--color-text);
 }
 
@@ -15,7 +17,7 @@ fieldset {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-md);
-  @media (min-width: 33.75rem) {
+  @media (min-width: breakpoints.$breakpoint-tablet) {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     .full-width,
     .subscribe-btn {
@@ -39,11 +41,11 @@ fieldset {
   border: none;
   border-radius: var(--radius-md);
 
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-semibold);
   cursor: pointer;
 
-  transition: background-color 200ms ease;
+  transition: background-color var(--transition-duration) ease;
   @media (prefers-reduced-motion: reduce) {
     transition: none;
   }
@@ -52,12 +54,12 @@ fieldset {
   }
 
   &:focus-visible {
-    outline: 3px solid var(--color-focus);
-    outline-offset: 3px;
+    outline: var(--focus-outline-width) solid var(--color-focus);
+    outline-offset: var(--focus-outline-offset);
   }
 
   &:disabled {
-    opacity: 0.65;
+    opacity: var(--opacity-disabled);
     cursor: not-allowed;
   }
 }
