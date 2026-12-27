@@ -2,7 +2,7 @@
 
 A responsive Angular 22 form for customers who want energy news and product updates. It collects a first name, last name and email address. The local mock API confirms the submission without storing personal details or sending email.
 
-[Run locally](#run-locally) · [Preview](#preview) · [Technical decisions](#technical-decisions) · [Accessibility](#accessibility-considerations) · [Tests](#tests-and-build)
+[Run locally](#run-locally) · [Preview](#preview) · [Technical decisions](#technical-decisions) · [Accessibility](#accessibility-considerations) · [Code quality](#code-quality) · [Tests](#tests-and-build)
 
 ## Run locally
 
@@ -46,17 +46,20 @@ Use fictitious customer details. The local mock server runs on port 3000 and doe
 
 These are the versions used for local development and testing. Run `npm ci` to install the dependency versions recorded in [package-lock.json](package-lock.json).
 
-| Tool        | Version | Role                                                    |
-| ----------- | ------- | ------------------------------------------------------- |
-| Node.js     | 24.24.0 | Development runtime and mock HTTP server                |
-| npm         | 11.21.3 | Dependency installation and project scripts             |
-| Angular     | 22.3.4  | Standalone components, Signal Forms and HttpClient      |
-| Angular CLI | 22.3.2  | Development server, builds and test runner integration  |
-| TypeScript  | 6.0.3   | Typed form model, field configuration and API contracts |
-| RxJS        | 7.8.2   | HTTP observables and `firstValueFrom()`                 |
-| Dart Sass   | 1.108.2 | SCSS compilation                                        |
-| Vitest      | 5.1.2   | Unit and component tests                                |
-| jsdom       | 31.3.0  | DOM environment for component tests                     |
+| Tool           | Version | Role                                                    |
+| -------------- | ------- | ------------------------------------------------------- |
+| Node.js        | 24.24.0 | Development runtime and mock HTTP server                |
+| npm            | 11.21.3 | Dependency installation and project scripts             |
+| Angular        | 22.3.4  | Standalone components, Signal Forms and HttpClient      |
+| Angular CLI    | 22.3.2  | Development server, builds and test runner integration  |
+| TypeScript     | 6.0.3   | Typed form model, field configuration and API contracts |
+| RxJS           | 7.8.2   | HTTP observables and `firstValueFrom()`                 |
+| Dart Sass      | 1.108.2 | SCSS compilation                                        |
+| ESLint         | 10.17.0 | Static analysis                                         |
+| angular-eslint | 22.9.0  | Angular and template accessibility rules                |
+| Prettier       | 3.10.3  | Consistent code formatting                              |
+| Vitest         | 5.1.2   | Unit and component tests                                |
+| jsdom          | 31.3.0  | DOM environment for component tests                     |
 
 ## Technical decisions
 
@@ -130,6 +133,19 @@ curl -i http://localhost:4200/api/signup \
 | 404 Not Found   | The mock server received an unsupported method or route                               |
 
 The browser checks email format and surrounding whitespace in names. The mock server checks that all three values are non-empty strings after trimming. It does not verify email ownership or store subscriptions.
+
+## Code quality
+
+Run the checks from the project root. Neither check requires a running server.
+
+| Command                | Purpose                                                               |
+| ---------------------- | --------------------------------------------------------------------- |
+| `npm run lint`         | Check TypeScript and Angular templates, including accessibility rules |
+| `npm run format:check` | Report formatting differences without changing files                  |
+| `npm run lint:fix`     | Apply automatic fixes supported by the configured ESLint rules        |
+| `npm run format`       | Rewrite supported files using the project's Prettier settings         |
+
+The last two commands edit files. Review the changes with `git diff` before committing. Prettier skips the npm-generated lockfile.
 
 ## Tests and build
 
