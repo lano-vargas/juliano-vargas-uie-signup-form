@@ -58,6 +58,7 @@ These are the versions used for local development and testing. Run `npm ci` to i
 | ESLint         | 10.17.0 | Static analysis                                         |
 | angular-eslint | 22.9.0  | Angular and template accessibility rules                |
 | Prettier       | 3.10.3  | Consistent code formatting                              |
+| Cypress        | 16.7.0  | Browser testing with a stubbed signup response          |
 | Vitest         | 5.1.2   | Unit and component tests                                |
 | jsdom          | 31.3.0  | DOM environment for component tests                     |
 
@@ -148,6 +149,14 @@ Run the checks from the project root. Neither check requires a running server.
 The last two commands edit files. Review the changes with `git diff` before committing. Prettier skips the npm-generated lockfile.
 
 ## Tests and build
+
+### Cypress browser test
+
+Start Angular with `npm start`. With [localhost:4200](http://localhost:4200) running, use a second terminal to run `npm run e2e` headlessly or `npm run e2e:open` for the interactive demo.
+
+The [signup test](cypress/e2e/signup.cy.ts) fills in the form, checks the outgoing POST body and verifies the visible confirmation. Cypress supplies a 200 response, so this test runs without the Node.js mock server. Only the interactive demo adds pauses between fields and a simulated response delay.
+
+### Unit and component tests
 
 The nine Vitest tests run without either development server. To check the complete browser-to-server flow, follow [Try the form](#try-the-form).
 
